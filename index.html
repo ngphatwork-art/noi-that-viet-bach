@@ -102,7 +102,8 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 68px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 10px 0; }
+    .zalo-short { display: none; }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .logo-mark {
       width: 40px;
@@ -427,6 +428,13 @@
       .float-cta { right: 10px; bottom: 10px; }
       .float-cta a { padding: 8px 11px; font-size: 0.78rem; }
       .footer-grid { gap: 20px; }
+      .header-inner { padding: 8px 0; }
+      .brand { gap: 10px; }
+      .brand-text strong { font-size: 0.92rem; line-height: 1.2; }
+      .brand-text small { font-size: 0.7rem; }
+      .header .btn-zalo { padding: 8px 14px; font-size: 0.85rem; flex-shrink: 0; }
+      .zalo-full { display: none; }
+      .zalo-short { display: inline; }
     }
     @media (max-width: 380px) {
       .glass-bar button { padding: 6px 8px; font-size: 0.72rem; }
@@ -452,13 +460,13 @@
           </svg>
         </div>
         <div class="brand-text">
-          <strong>NỘI THẤT VIỆT BÁCH</strong>
+          <strong>NỘI THẤT<br>VIỆT BÁCH</strong>
           <small>Xưởng sản xuất trực tiếp - Quốc Oai, Hà Nội</small>
         </div>
       </div>
       <!-- Nút liên hệ trên header: đổi số tại đây nếu cần -->
       <a class="btn btn-zalo" href="https://zalo.me/0979848316" target="_blank" rel="noopener">
-        Zalo 0979848316
+        <span class="zalo-full">Zalo 0979848316</span><span class="zalo-short">Zalo</span>
       </a>
     </div>
   </header>
