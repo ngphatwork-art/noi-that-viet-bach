@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nội Thất Việt Bách - Xưởng sản xuất trực tiếp tại Quốc Oai, Hà Nội</title>
+  <meta name="description" content="Nội Thất Việt Bách - Bàn ghế học sinh 535.000đ và giường tầng khung sắt 1.600.000đ. Xưởng sản xuất trực tiếp tại Quốc Oai, Hà Nội.">
+
+  <!-- Favicon: cùng logo với header -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23111827'/%3E%3Crect x='9' y='14' width='30' height='5' rx='2' fill='%23C28540'/%3E%3Crect x='9' y='19' width='30' height='3' rx='1' fill='%23E0A96A'/%3E%3Crect x='12' y='22' width='3' height='16' rx='1.5' fill='%239CA3AF'/%3E%3Crect x='33' y='22' width='3' height='16' rx='1.5' fill='%239CA3AF'/%3E%3Crect x='12' y='31' width='24' height='2' rx='1' fill='%236B7280'/%3E%3C/svg%3E">
+
+  <!-- Font: Be Vietnam Pro (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Import map: Three.js từ CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    /* ===== Bảng màu & token thiết kế ===== */
+    :root {
+      --bg: #F8F7F4;          /* nền tổng thể trắng ngà ấm */
+      --card: #FFFFFF;        /* thẻ nội dung trắng tinh */
+      --line: #E5E7EB;        /* viền mảnh */
+      --ink: #111827;         /* đen than - chữ chính */
+      --muted: #6B7280;       /* chữ phụ */
+      --accent: #B45309;      /* vàng đồng / gỗ ấm */
+      --accent-soft: #FBF3E8; /* nền nhấn rất nhạt */
+      --studio: #EFECE6;      /* nền studio của khung 3D */
+      --zalo: #0068FF;
+      --call: #15803D;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+    section { padding: 64px 0; }
+
+    /* Tiêu đề section: đậm, thoáng */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); max-width: 620px; margin-bottom: 36px; }
+
+    /* ===== Nút bấm ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s, color 0.25s, transform 0.15s, box-shadow 0.25s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: #1f2937; box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-zalo { background: var(--zalo); color: #fff; padding: 9px 16px; font-size: 0.9rem; }
+    .btn-zalo:hover { filter: brightness(1.06); }
+
+    /* ===== Header ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      white-space: normal; /* cho phép xuống dòng, không cắt chữ */
+    }
+    .brand-text small { display: block; color: var(--muted); font-size: 0.74rem; line-height: 1.3; white-space: normal; }
+
+    /* ===== Hero: giới thiệu gọn, trọng tâm là khung 3D ===== */
+    .hero { padding: 40px 0 56px; }
+    .hero-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; max-width: 720px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-lead { color: var(--muted); margin-top: 10px; max-width: 620px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #F3DFC4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Thẻ trình diễn 3D */
+    .showcase {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .seg { display: inline-flex; background: #F3F4F6; border-radius: 999px; padding: 4px; }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .seg button.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+    .seg button small { font-weight: 500; opacity: 0.75; margin-left: 4px; }
+
+    .stage {
+      position: relative;
+      height: 420px;
+      background: var(--studio);
+      touch-action: none;
+    }
+    .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: none; cursor: grab; }
+    .stage canvas:active { cursor: grabbing; }
+    .stage-hint {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .stage-loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .stage-loading.hidden { display: none; }
+
+    /* Thanh điều khiển kính mờ (glassmorphism) ở góc dưới khung 3D */
+    .glass-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+      white-space: nowrap;
+    }
+    .glass-bar button {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .glass-bar button:hover { background: rgba(255, 255, 255, 0.85); }
+    .glass-bar button.is-on { background: var(--ink); color: #fff; }
+
+    /* Thông tin sản phẩm dưới khung 3D */
+    .product-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      border-top: 1px solid var(--line);
+    }
+    .product-meta { min-width: 0; }
+    .product-meta h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+    .product-specs { list-style: none; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .product-specs li { display: inline; }
+    .product-specs li + li::before { content: " · "; color: #C4C7CE; }
+    .product-buy { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .price { font-size: 1.9rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+    .price small { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-left: 2px; }
+
+    /* ===== Badge phạm vi phục vụ ===== */
+    .area-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .area-badge .pin { color: var(--accent); }
+
+    /* ===== Gallery ===== */
+    .gallery-group { margin-bottom: 40px; }
+    .gallery-group h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .gallery-item {
+      border: 1px solid var(--line);
+      padding: 0;
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .gallery-item img { width: 100%; height: 170px; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item figcaption { padding: 10px 14px; font-size: 0.86rem; color: var(--muted); }
+
+    /* ===== Cam kết ===== */
+    .commit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .commit-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+    }
+    .commit-card .num { font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 10px; }
+    .commit-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .commit-card p { color: var(--muted); font-size: 0.93rem; }
+
+    /* ===== Footer ===== */
+    .footer { background: var(--ink); color: #D1D5DB; padding: 48px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .footer h4 { color: #fff; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.04em; }
+    .footer p, .footer li { font-size: 0.92rem; }
+    .footer ul { list-style: none; display: grid; gap: 6px; }
+    .footer a:hover { color: #FCD9A8; }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 0.82rem;
+      color: #9CA3AF;
+    }
+
+    /* ===== Nút liên hệ nổi: thanh pill gọn ===== */
+    .float-cta {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: rgba(17, 24, 39, 0.92);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.25);
+      z-index: 200;
+    }
+    .float-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .float-cta .f-call { background: var(--call); }
+    .float-cta .f-zalo { background: var(--zalo); }
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.88);
+      display: none;
+      place-items: center;
+      z-index: 300;
+      padding: 20px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 12px; margin: 0 auto; }
+    .lightbox-caption { color: #fff; text-align: center; margin-top: 12px; font-size: 0.92rem; }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2rem; }
+    }
+
+/* ===== Bố cục hero: desktop 2 cột (giới thiệu trái, 3D phải) ===== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.8fr) 1.6fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero-text { padding-top: 8px; }
+    .hero-text .hero-lead { margin-bottom: 18px; }
+    .hero-text .area-badge { margin-top: 4px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1100px) {
+      .stage { height: 420px; }
+    }
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero-text { padding-top: 0; }
+    }
+    /* Mobile (<= 768px): khung 3D + giá lên trước, giới thiệu xuống dưới */
+    @media (max-width: 768px) {
+      section { padding: 20px 0; }
+      .hero { padding: 16px 0 40px; }
+      .hero-grid { display: flex; flex-direction: column; }
+      .showcase { order: 1; }
+      .hero-text { order: 2; }
+      .hero-text h1 { font-size: 1.45rem; margin-bottom: 6px; }
+      .hero-text .hero-lead { font-size: 0.92rem; margin-bottom: 12px; }
+      .hero-text .badge { display: none; }
+      .hero-text .area-badge { font-size: 0.8rem; padding: 6px 10px; }
+      .showcase-top { padding: 10px 12px; }
+      .seg button { padding: 8px 12px; font-size: 0.82rem; }
+      .stage { height: 300px; }
+      .stage-hint { display: none; }
+      .glass-bar { bottom: 10px; }
+      .glass-bar button { padding: 7px 10px; font-size: 0.78rem; }
+      .product-bar { padding: 14px 16px; gap: 12px; }
+      .product-meta h2 { font-size: 1.1rem; }
+      .product-specs { font-size: 0.82rem; }
+      .price { font-size: 1.5rem; }
+      .product-buy { width: 100%; justify-content: space-between; }
+      .product-buy .btn { padding: 11px 16px; font-size: 0.9rem; }
+      .section-title { font-size: 1.5rem; }
+      .gallery-item img { height: 150px; }
+      .float-cta { right: 10px; bottom: 10px; }
+      .float-cta a { padding: 8px 11px; font-size: 0.78rem; }
+      .footer-grid { gap: 20px; }
+    }
+    @media (max-width: 380px) {
+      .glass-bar button { padding: 6px 8px; font-size: 0.72rem; }
+      .brand-text strong { font-size: 0.86rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <!-- Logo SVG: mặt bàn gỗ + chân sắt. Thay bằng file logo thật nếu có -->
+          <svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="48" height="48" rx="11" fill="#111827"/>
+            <rect x="9" y="14" width="30" height="5" rx="2" fill="#C28540"/>
+            <rect x="9" y="19" width="30" height="3" rx="1" fill="#E0A96A"/>
+            <rect x="12" y="22" width="3" height="16" rx="1.5" fill="#9CA3AF"/>
+            <rect x="33" y="22" width="3" height="16" rx="1.5" fill="#9CA3AF"/>
+            <rect x="12" y="31" width="24" height="2" rx="1" fill="#6B7280"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>NỘI THẤT VIỆT BÁCH</strong>
+          <small>Xưởng sản xuất trực tiếp - Quốc Oai, Hà Nội</small>
+        </div>
+      </div>
+      <!-- Nút liên hệ trên header: đổi số tại đây nếu cần -->
+      <a class="btn btn-zalo" href="https://zalo.me/0979848316" target="_blank" rel="noopener">
+        Zalo 0979848316
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO + SHOWCASE 3D ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <!-- Giới thiệu ngắn (desktop: bên trái; mobile: xuống dưới khung 3D) -->
+        <div class="hero-text">
+          <span class="badge">Giá tận xưởng · Không qua trung gian</span>
+          <h1>Nội thất học sinh & giường tầng <em>bền chắc</em></h1>
+          <p class="hero-lead">Sản xuất trực tiếp tại xưởng Quốc Oai, khung sắt sơn tĩnh điện chống gỉ, thiết kế an toàn cho trẻ em.</p>
+          <span class="area-badge"><span class="pin" aria-hidden="true">📍</span> Giao &amp; lắp đặt tại Hà Nội và khu vực xung quanh · Xưởng Quốc Oai</span>
+        </div>
+
+        <!-- Trình diễn 3D: tâm điểm của trang -->
+        <div class="showcase">
+          <div class="showcase-top">
+            <div class="seg" role="tablist" aria-label="Chọn sản phẩm">
+              <button class="active" data-model="desk" role="tab" aria-selected="true">Bàn ghế học sinh <small>535k</small></button>
+              <button data-model="bunk" role="tab" aria-selected="false">Giường tầng <small>1.600k</small></button>
+            </div>
+          </div>
+
+          <div class="stage" id="viewer">
+            <div class="stage-hint">Kéo để xoay 360° · Cuộn để zoom</div>
+            <div class="stage-loading" id="viewer-loading">Đang dựng mô hình 3D...</div>
+            <!-- Thanh điều khiển kính mờ -->
+            <div class="glass-bar">
+              <button id="btn-autorotate">Tự động xoay</button>
+              <button id="btn-reset">Đặt lại góc nhìn</button>
+            </div>
+          </div>
+
+          <!-- Thông tin + 1 nút CTA duy nhất cho sản phẩm đang xem -->
+          <div class="product-bar">
+            <div class="product-meta">
+              <h2 id="product-name">Bộ Bàn Ghế Học Sinh</h2>
+              <ul class="product-specs" id="product-specs">
+                <li>Khung sắt sơn tĩnh điện</li>
+                <li>Mặt gỗ công nghiệp chống xước</li>
+                <li>Ngăn bàn &amp; móc treo cặp</li>
+              </ul>
+            </div>
+            <div class="product-buy">
+              <span class="price" id="product-price">535.000đ</span>
+              <a class="btn btn-ink" id="product-cta" href="tel:0979848316">Đặt xưởng làm ngay · 0979848316</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <!-- Thay ảnh thật: sửa src và data-full của từng ảnh thành link/file ảnh của xưởng -->
+    <section id="gallery" style="padding-top: 24px;">
+      <div class="container">
+        <span class="eyebrow">Thực tế tại xưởng</span>
+        <h2 class="section-title">Hình ảnh sản phẩm & công trình</h2>
+        <p class="section-sub">Nhấn vào ảnh để xem lớn hơn.</p>
+
+        <div class="gallery-group">
+          <h3>Bàn ghế học sinh · 535.000đ</h3>
+          <div class="gallery-grid">
+            <button class="gallery-item" data-full="https://picsum.photos/seed/banghe1/1200/800" data-caption="Bàn ghế học sinh - góc nhìn chính">
+              <img src="https://picsum.photos/seed/banghe1/600/400" alt="Bàn ghế học sinh 1" loading="lazy">
+              <figcaption>Bàn ghế học sinh - góc nhìn chính</figcaption>
+            </button>
+            <button class="gallery-item" data-full="https://picsum.photos/seed/banghe2/1200/800" data-caption="Bàn ghế học sinh - lắp đặt tại nhà khách">
+              <img src="https://picsum.photos/seed/banghe2/600/400" alt="Bàn ghế học sinh 2" loading="lazy">
+              <figcaption>Bàn ghế học sinh - lắp đặt tại nhà khách</figcaption>
+            </button>
+            <button class="gallery-item" data-full="https://picsum.photos/seed/banghe3/1200/800" data-caption="Bàn ghế học sinh - hoàn thiện tại xưởng">
+              <img src="https://picsum.photos/seed/banghe3/600/400" alt="Bàn ghế học sinh 3" loading="lazy">
+              <figcaption>Bàn ghế học sinh - hoàn thiện tại xưởng</figcaption>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-group">
+          <h3>Giường tầng khung sắt · 1.600.000đ</h3>
+          <div class="gallery-grid">
+            <button class="gallery-item" data-full="https://picsum.photos/seed/giuong1/1200/800" data-caption="Giường tầng khung sắt - góc nhìn chính">
+              <img src="https://picsum.photos/seed/giuong1/600/400" alt="Giường tầng 1" loading="lazy">
+              <figcaption>Giường tầng khung sắt - góc nhìn chính</figcaption>
+            </button>
+            <button class="gallery-item" data-full="https://picsum.photos/seed/giuong2/1200/800" data-caption="Giường tầng khung sắt - lan can và thang leo">
+              <img src="https://picsum.photos/seed/giuong2/600/400" alt="Giường tầng 2" loading="lazy">
+              <figcaption>Giường tầng khung sắt - lan can và thang leo</figcaption>
+            </button>
+            <button class="gallery-item" data-full="https://picsum.photos/seed/giuong3/1200/800" data-caption="Giường tầng khung sắt - lắp đặt tại nhà khách">
+              <img src="https://picsum.photos/seed/giuong3/600/400" alt="Giường tầng 3" loading="lazy">
+              <figcaption>Giường tầng khung sắt - lắp đặt tại nhà khách</figcaption>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CAM KẾT ===== -->
+    <section id="cam-ket" style="padding-top: 8px;">
+      <div class="container">
+        <span class="eyebrow">Cam kết của xưởng</span>
+        <h2 class="section-title">Làm tận gốc, giao tận nơi</h2>
+        <p class="section-sub">Giá tận xưởng Quốc Oai, không qua trung gian. Chất lượng kiểm soát ngay tại xưởng.</p>
+        <div class="commit-grid">
+          <article class="commit-card">
+            <div class="num">01</div>
+            <h3>Giá tận xưởng Quốc Oai</h3>
+            <p>Mua trực tiếp từ nhà sản xuất, không qua trung gian.</p>
+          </article>
+          <article class="commit-card">
+            <div class="num">02</div>
+            <h3>Khung sắt chống gỉ</h3>
+            <p>Khung sắt dày, sơn tĩnh điện, chịu lực tốt cho trẻ em và sử dụng hằng ngày.</p>
+          </article>
+          <article class="commit-card">
+            <div class="num">03</div>
+            <h3>Giao &amp; lắp đặt tận nơi</h3>
+            <p>Xưởng trực tiếp giao và lắp đặt tại nhà, trường học tại Hà Nội và khu vực xung quanh.</p>
+          </article>
+          <article class="commit-card">
+            <div class="num">04</div>
+            <h3>Nhận làm theo thiết kế riêng</h3>
+            <p>Gửi bản vẽ hoặc ý tưởng, xưởng làm theo kích thước và yêu cầu của bạn tại Hà Nội và khu vực xung quanh.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>NỘI THẤT VIỆT BÁCH</h4>
+        <p>Xưởng sản xuất nội thất trực tiếp, giá tận xưởng.</p>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>Địa chỉ: <a href="https://maps.app.goo.gl/YAxGWXcZWsMKc17d8" target="_blank" rel="noopener">Quốc Oai - Hà Nội (xem trên Google Maps)</a></li>
+          <li>SĐT/Zalo: <a href="tel:0979848316">0979848316</a></li>
+          <li>Phạm vi: Giao &amp; lắp đặt tại Hà Nội và khu vực xung quanh</li>
+          <li>Nhận làm theo thiết kế riêng theo yêu cầu</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sản phẩm</h4>
+        <ul>
+          <li><a href="#hero">Bộ bàn ghế học sinh · 535.000đ</a></li>
+          <li><a href="#hero">Giường tầng khung sắt · 1.600.000đ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:28px;">
+      <!-- Bản đồ nhúng: nếu cần đúng điểm xưởng, thay q=... bằng tên địa điểm/tọa độ lấy từ Google Maps > Chia sẻ > Nhúng bản đồ -->
+      <iframe
+        title="Vị trí xưởng Nội Thất Việt Bách"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.1433761848184!2d105.65982567507959!3d20.98688908065212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313451209e369a41%3A0xa4823cc74d7e9181!2zTuG7mWkgVGjhuqV0IFZp4buHdCBCw6FjaA!5e0!3m2!1svi!2s!4v1795936647024!5m2!1svi!2s"
+        width="100%" height="260" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+    <div class="container footer-bottom">
+      &copy; 2026 Nội Thất Việt Bách. Bảo lưu mọi quyền.
+    </div>
+  </footer>
+
+  <!-- ===== NÚT LIÊN HỆ NỔI (thanh pill) ===== -->
+  <div class="float-cta" aria-label="Liên hệ nhanh">
+    <a class="f-call" href="tel:0979848316">Gọi 0979848316</a>
+    <a class="f-zalo" href="https://zalo.me/0979848316" target="_blank" rel="noopener">Zalo</a>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Đóng">&times;</button>
+    <div>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    /* ===== Vân gỗ tự nhiên tạo bằng canvas (không cần file ảnh) ===== */
+    function makeWoodTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#C8925A';
+      g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 70; i++) {
+        g.strokeStyle = i % 3 === 0 ? '#9A6434' : '#B57B45';
+        g.globalAlpha = 0.18 + Math.random() * 0.22;
+        g.lineWidth = 0.8 + Math.random() * 2.2;
+        g.beginPath();
+        const y = Math.random() * 512;
+        g.moveTo(0, y);
+        g.bezierCurveTo(160, y + Math.random() * 18 - 9, 340, y + Math.random() * 18 - 9, 512, y);
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    /* ===== Vật liệu: có độ bóng nhẹ để có phản chiếu chân thực ===== */
+    // Gỗ tự nhiên: roughness vừa phải
+    const woodMat = new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.45, metalness: 0.0 });
+    // Sắt sơn tĩnh điện màu navy: bóng nhẹ, kim loại
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x2B3A57, roughness: 0.32, metalness: 0.55 });
+    // Chi tiết inox sáng (móc, tay nắm, thang)
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xC9CED8, roughness: 0.18, metalness: 0.9 });
+
+    // Tạo một khối hộp, đặt vị trí và bật đổ bóng
+    function addBox(w, h, d, mat, x, y, z, parent) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+
+    /* ===== MÔ HÌNH 1: BỘ BÀN GHẾ HỌC SINH (dựng bằng code) ===== */
+    function buildDesk() {
+      const group = new THREE.Group();
+
+      // Mặt bàn gỗ công nghiệp
+      addBox(1.0, 0.03, 0.5, woodMat, 0, 0.72, 0, group);
+      // 4 chân khung sắt
+      [[-0.46, -0.2], [0.46, -0.2], [-0.46, 0.2], [0.46, 0.2]].forEach(([x, z]) => {
+        addBox(0.03, 0.72, 0.03, metalMat, x, 0.36, z, group);
+      });
+      // Thanh giằng dưới chân
+      addBox(0.92, 0.02, 0.02, metalMat, 0, 0.12, -0.2, group);
+      addBox(0.92, 0.02, 0.02, metalMat, 0, 0.12, 0.2, group);
+      addBox(0.02, 0.02, 0.4, metalMat, -0.46, 0.12, 0, group);
+      addBox(0.02, 0.02, 0.4, metalMat, 0.46, 0.12, 0, group);
+      // Yếm bàn
+      addBox(0.92, 0.08, 0.02, metalMat, 0, 0.67, -0.2, group);
+      addBox(0.92, 0.08, 0.02, metalMat, 0, 0.67, 0.2, group);
+      // Ngăn bàn (hộc kéo) và tay nắm inox
+      addBox(0.3, 0.16, 0.4, woodMat, 0.3, 0.6, 0, group);
+      addBox(0.08, 0.012, 0.012, steelMat, 0.3, 0.62, 0.21, group);
+      // Móc treo cặp (vòng inox)
+      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.008, 8, 20, Math.PI * 1.5), steelMat);
+      hook.position.set(-0.52, 0.7, 0.12);
+      hook.rotation.y = Math.PI / 2;
+      hook.castShadow = true;
+      group.add(hook);
+
+      // Ghế: mặt ghế, 4 chân, tựa lưng
+      const chair = new THREE.Group();
+      chair.position.set(0, 0, 0.55);
+      addBox(0.36, 0.03, 0.34, woodMat, 0, 0.42, 0, chair);
+      [[-0.16, -0.14], [0.16, -0.14], [-0.16, 0.14], [0.16, 0.14]].forEach(([x, z]) => {
+        addBox(0.025, 0.42, 0.025, metalMat, x, 0.21, z, chair);
+      });
+      addBox(0.36, 0.3, 0.025, woodMat, 0, 0.6, 0.16, chair);
+      addBox(0.025, 0.3, 0.025, metalMat, -0.16, 0.6, 0.16, chair);
+      addBox(0.025, 0.3, 0.025, metalMat, 0.16, 0.6, 0.16, chair);
+      group.add(chair);
+
+      return group;
+    }
+
+    /* ===== MÔ HÌNH 2: GIƯỜNG TẦNG KHUNG SẮT (dựng bằng code) ===== */
+    function buildBunk() {
+      const group = new THREE.Group();
+
+      // 4 trụ đứng khung sắt hộp
+      [[-0.45, -0.95], [0.45, -0.95], [-0.45, 0.95], [0.45, 0.95]].forEach(([x, z]) => {
+        addBox(0.05, 1.8, 0.05, metalMat, x, 0.9, z, group);
+      });
+      // Khung đỡ dát giường tầng dưới (y=0.35) và tầng trên (y=1.45)
+      [0.35, 1.45].forEach((y) => {
+        addBox(0.92, 0.04, 0.04, metalMat, 0, y, -0.95, group);
+        addBox(0.92, 0.04, 0.04, metalMat, 0, y, 0.95, group);
+        addBox(0.04, 0.04, 1.9, metalMat, -0.45, y, 0, group);
+        addBox(0.04, 0.04, 1.9, metalMat, 0.45, y, 0, group);
+        // Dát giường bằng gỗ công nghiệp
+        addBox(0.9, 0.03, 1.9, woodMat, 0, y + 0.035, 0, group);
+      });
+
+      // Lan can an toàn tầng trên: 3 mặt (chừa mặt thang leo ở z = +0.95)
+      const railY = 1.6;
+      addBox(0.03, 0.03, 1.9, metalMat, -0.45, railY, 0, group);
+      addBox(0.03, 0.03, 1.9, metalMat, 0.45, railY, 0, group);
+      addBox(0.92, 0.03, 0.03, metalMat, 0, railY, -0.95, group);
+      [-0.45, 0.45].forEach((x) => {
+        [-0.95, -0.3, 0.3].forEach((z) => addBox(0.03, 0.3, 0.03, metalMat, x, 1.45 + 0.15, z, group));
+      });
+      addBox(0.92, 0.3, 0.03, metalMat, 0, 1.6, -0.95, group);
+
+      // Thang leo ở đầu phía trước (z = 1.12)
+      const ladderZ = 1.12;
+      addBox(0.03, 1.5, 0.03, steelMat, 0.05, 0.75, ladderZ, group);
+      addBox(0.03, 1.5, 0.03, steelMat, 0.35, 0.75, ladderZ, group);
+      for (let i = 0; i < 7; i++) {
+        addBox(0.3, 0.025, 0.03, woodMat, 0.2, 0.2 + i * 0.2, ladderZ, group);
+      }
+
+      return group;
+    }
+
+    /* ===== Renderer, scene, camera ===== */
+    const viewerEl = document.getElementById('viewer');
+    const loadingEl = document.getElementById('viewer-loading');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap; // bóng đổ mềm
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    viewerEl.insertBefore(renderer.domElement, viewerEl.firstChild);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+
+    // Ánh sáng phản chiếu môi trường (làm kim loại và gỗ có độ bóng chân thực)
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    // Ánh sáng môi trường mềm + ánh sáng chính đổ bóng
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d3c7, 0.6));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+    sun.position.set(3, 5, 4);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.radius = 4;
+    sun.shadow.bias = -0.0005;
+    sun.shadow.camera.left = -2.5;
+    sun.shadow.camera.right = 2.5;
+    sun.shadow.camera.top = 2.5;
+    sun.shadow.camera.bottom = -2.5;
+    scene.add(sun);
+
+    // Mặt sàn showroom: nhận bóng, nền đồng nhất với khung
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(4, 64),
+      new THREE.MeshStandardMaterial({ color: 0xEFECE6, roughness: 0.95, metalness: 0 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Bóng tiếp xúc (contact shadow) mềm dưới chân vật thể: tạo bằng canvas gradient
+    function makeContactShadowTexture() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const g = c.getContext('2d');
+      const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+      grd.addColorStop(0, 'rgba(17,24,39,0.45)');
+      grd.addColorStop(1, 'rgba(17,24,39,0)');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: makeContactShadowTexture(), transparent: true, depthWrite: false })
+    );
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = 0.002;
+    scene.add(contactShadow);
+
+    // Hai mô hình, mỗi lúc chỉ hiển thị một cái
+    const models = {
+      desk: { group: buildDesk(), camPos: [1.9, 1.35, 2.5], target: [0, 0.45, 0.1], shadow: [1.5, 1.1] },
+      bunk: { group: buildBunk(), camPos: [3.1, 2.5, 3.7], target: [0, 0.85, 0], shadow: [1.4, 2.5] }
+    };
+    scene.add(models.desk.group);
+    scene.add(models.bunk.group);
+    models.bunk.group.visible = false;
+    let currentKey = 'desk';
+
+    // OrbitControls: kéo/vuốt để xoay, cuộn/pinch để zoom
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 1.2;
+    controls.maxDistance = 6;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05; // không xoay xuống dưới sàn
+    controls.autoRotateSpeed = 1.6;
+
+    // Đặt camera theo góc nhìn của mô hình, đồng thời đặt bóng tiếp xúc
+    function applyView(key) {
+      const m = models[key];
+      camera.position.set(...m.camPos);
+      controls.target.set(...m.target);
+      controls.update();
+      contactShadow.scale.set(m.shadow[0], m.shadow[1], 1);
+    }
+
+    // Thông tin sản phẩm theo mô hình
+    const infoData = {
+      desk: {
+        name: 'Bộ Bàn Ghế Học Sinh',
+        price: '535.000đ',
+        specs: ['Khung sắt sơn tĩnh điện', 'Mặt gỗ công nghiệp chống xước', 'Ngăn bàn & móc treo cặp']
+      },
+      bunk: {
+        name: 'Giường Tầng Khung Sắt',
+        price: '1.600.000đ',
+        specs: ['Khung sắt hộp dày, chịu lực cao', 'Sơn tĩnh điện chống gỉ', 'Lan can an toàn & thang leo']
+      }
+    };
+
+    function updateInfo(key) {
+      const d = infoData[key];
+      document.getElementById('product-name').textContent = d.name;
+      document.getElementById('product-price').textContent = d.price;
+      document.getElementById('product-specs').innerHTML = d.specs.map((s) => '<li>' + s + '</li>').join('');
+    }
+
+    // Đổi mô hình: ẩn/hiện group, đặt lại góc nhìn, cập nhật thông tin
+    function showModel(key) {
+      currentKey = key;
+      models.desk.group.visible = key === 'desk';
+      models.bunk.group.visible = key === 'bunk';
+      applyView(key);
+      updateInfo(key);
+    }
+
+    // Tab chuyển sản phẩm
+    document.querySelectorAll('.seg button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg button').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        showModel(btn.dataset.model);
+      });
+    });
+
+    // Nút tự động xoay
+    const btnAuto = document.getElementById('btn-autorotate');
+    btnAuto.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      btnAuto.classList.toggle('is-on', controls.autoRotate);
+      btnAuto.textContent = controls.autoRotate ? 'Dừng xoay' : 'Tự động xoay';
+    });
+
+    // Nút đặt lại góc nhìn
+    document.getElementById('btn-reset').addEventListener('click', () => applyView(currentKey));
+
+    // Kích thước khung 3D theo container
+    function resize() {
+      const w = viewerEl.clientWidth;
+      const h = viewerEl.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Vòng lặp render
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    applyView('desk');
+    updateInfo('desk');
+    loadingEl.classList.add('hidden');
+    animate();
+
+    /* ===== Lightbox: click ảnh gallery để phóng to ===== */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.full;
+        lightboxImg.alt = item.dataset.caption;
+        lightboxCaption.textContent = item.dataset.caption;
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
+
+
+
+
+  
+
+
+
+
